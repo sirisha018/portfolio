@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sirisha Reddy — Software Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Syne:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#faf8f4;--bg2:#f3f0ea;--bg3:#ece8df;
+  --surface:#ffffff;--surface2:#f7f5f0;
+  --border:rgba(90,60,40,0.1);--border2:rgba(90,60,40,0.18);
+  --burg:#7c2d3e;--burg-light:rgba(124,45,62,0.08);--burg-mid:rgba(124,45,62,0.15);
+  --gold:#b8872a;--gold-light:rgba(184,135,42,0.1);
+  --text:#1e1612;--text-muted:#6b5c50;--text-dim:#9e8e84;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Syne',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.7;overflow-x:hidden}
+::selection{background:rgba(124,45,62,0.18);color:var(--text)}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(250,248,244,0.93);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-logo{font-family:var(--serif);font-size:18px;color:var(--burg);font-style:italic}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-family:var(--mono);font-size:11px;color:var(--text-muted);text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--burg)}
+
+#hero{min-height:100vh;display:flex;align-items:center;background:var(--bg);position:relative;overflow:hidden;padding:0}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(124,45,62,0.07) 1.5px,transparent 1.5px);background-size:30px 30px;mask-image:linear-gradient(135deg,black 0%,transparent 55%);-webkit-mask-image:linear-gradient(135deg,black 0%,transparent 55%)}
+.hero-panel{position:absolute;top:0;right:0;width:44%;height:100%;background:var(--bg2);clip-path:polygon(14% 0,100% 0,100% 100%,0% 100%)}
+.hero-content{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:0 2.5rem;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--burg-light);border:1px solid rgba(124,45,62,0.22);color:var(--burg);font-family:var(--mono);font-size:11px;padding:6px 14px;border-radius:999px;margin-bottom:1.75rem;letter-spacing:0.06em}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--burg);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+h1.hero-name{font-family:var(--serif);font-size:clamp(48px,6vw,82px);line-height:1.0;color:var(--text);margin-bottom:0.4rem;letter-spacing:-0.02em}
+h1.hero-name span{color:var(--burg);font-style:italic}
+.hero-role{font-family:var(--mono);font-size:12px;color:var(--text-dim);letter-spacing:0.1em;margin-bottom:1.75rem;text-transform:uppercase}
+.hero-desc{font-size:17px;color:var(--text-muted);max-width:480px;line-height:1.85;margin-bottom:2.5rem}
+.hero-desc strong{color:var(--burg);font-weight:600}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--burg);color:#fff;font-family:var(--mono);font-size:12px;font-weight:500;padding:13px 26px;border-radius:6px;text-decoration:none;letter-spacing:0.05em;transition:opacity 0.2s,transform 0.15s}
+.btn-primary:hover{opacity:0.88;transform:translateY(-2px)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--text-muted);font-family:var(--mono);font-size:12px;padding:13px 26px;border-radius:6px;border:1px solid var(--border2);text-decoration:none;letter-spacing:0.05em;transition:all 0.2s}
+.btn-secondary:hover{color:var(--burg);border-color:rgba(124,45,62,0.4);transform:translateY(-2px)}
+
+.hero-right{display:flex;flex-direction:column;gap:1rem}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;display:flex;align-items:center;gap:1.25rem;transition:border-color 0.2s,transform 0.2s}
+.stat-card:hover{border-color:rgba(124,45,62,0.25);transform:translateX(4px)}
+.stat-num{font-family:var(--serif);font-size:38px;color:var(--burg);line-height:1;min-width:64px;text-align:center}
+.stat-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px}
+.stat-sub{font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.04em}
+
+.section-label{font-family:var(--mono);font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:0.14em;margin-bottom:0.75rem}
+h2.section-title{font-family:var(--serif);font-size:clamp(30px,4.5vw,48px);color:var(--text);line-height:1.1;margin-bottom:3rem;letter-spacing:-0.02em}
+h2.section-title em{color:var(--burg);font-style:italic}
+.divider{width:48px;height:3px;background:var(--burg);margin-bottom:2rem;border-radius:2px}
+.container{max-width:1050px;margin:0 auto;padding:0 2.5rem}
+section{padding:100px 0}
+
+#about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:5rem;align-items:start}
+.about-text p{color:var(--text-muted);margin-bottom:1.25rem;font-size:15px;line-height:1.9}
+.about-text p strong{color:var(--text);font-weight:600}
+.about-pull{border-left:3px solid var(--burg);padding:0.85rem 1.25rem 0.85rem 1.5rem;margin:2rem 0;font-family:var(--serif);font-size:19px;font-style:italic;color:var(--text);line-height:1.5;background:var(--burg-light);border-radius:0 8px 8px 0}
+.side-label{font-family:var(--mono);font-size:10px;color:var(--gold);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.75rem;margin-top:2rem}
+.side-label:first-child{margin-top:0}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;transition:border-color 0.2s}
+.info-card:hover{border-color:rgba(124,45,62,0.2)}
+.info-icon{width:36px;height:36px;border-radius:8px;background:var(--burg-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--mono);font-size:10px;color:var(--burg);font-weight:500;line-height:1.2;text-align:center}
+.info-name{font-size:13px;color:var(--text);font-weight:500;line-height:1.4;margin-bottom:2px}
+.info-sub{font-family:var(--mono);font-size:11px;color:var(--text-dim)}
+
+#skills{background:var(--bg)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.skill-group{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;border-top:3px solid var(--burg);transition:transform 0.2s}
+.skill-group:hover{transform:translateY(-3px)}
+.skill-group-title{font-family:var(--mono);font-size:10px;color:var(--burg);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1rem;font-weight:500}
+.skill-tags{display:flex;flex-wrap:wrap;gap:7px}
+.skill-tag{background:var(--bg2);color:var(--text-muted);font-family:var(--mono);font-size:11px;padding:5px 11px;border-radius:4px;border:1px solid var(--border);transition:all 0.2s;cursor:default}
+.skill-tag:hover{color:var(--burg);border-color:rgba(124,45,62,0.3);background:var(--burg-light)}
+.skill-tag.hot{color:var(--burg);border-color:rgba(124,45,62,0.25);background:var(--burg-light);font-weight:500}
+
+#experience{background:var(--bg2)}
+.timeline{position:relative;padding-left:2.25rem}
+.timeline::before{content:'';position:absolute;left:0;top:8px;width:1px;height:calc(100% - 8px);background:var(--border2)}
+.timeline-item{position:relative;margin-bottom:3.5rem;padding-bottom:3.5rem;border-bottom:1px solid var(--border)}
+.timeline-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.tl-dot{position:absolute;left:-2.6rem;top:7px;width:12px;height:12px;border-radius:50%;border:2px solid var(--burg);background:var(--bg2)}
+.tl-dot.active{background:var(--burg)}
+.tl-meta{display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.tl-period{font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.06em}
+.tl-badge{font-family:var(--mono);font-size:10px;padding:3px 9px;border-radius:999px;letter-spacing:0.04em}
+.b-now{background:var(--burg-light);color:var(--burg);border:1px solid rgba(124,45,62,0.2)}
+.b-ind{background:var(--gold-light);color:var(--gold);border:1px solid rgba(184,135,42,0.2)}
+.b-res{background:rgba(90,60,40,0.07);color:#7a5c40;border:1px solid rgba(90,60,40,0.14)}
+.tl-title{font-family:var(--serif);font-size:22px;color:var(--text);margin-bottom:3px;line-height:1.2}
+.tl-company{font-size:14px;color:var(--text-muted);margin-bottom:1.25rem}
+.tl-bullets{list-style:none;display:flex;flex-direction:column;gap:10px}
+.tl-bullets li{display:flex;gap:12px;font-size:14px;color:var(--text-muted);line-height:1.75}
+.tl-bullets li::before{content:'▸';color:var(--burg);font-size:11px;flex-shrink:0;margin-top:4px}
+.tl-bullets li strong{color:var(--text);font-weight:600}
+.tl-techs{display:flex;flex-wrap:wrap;gap:6px;margin-top:1rem}
+.tl-tech{font-family:var(--mono);font-size:11px;color:var(--text-dim);background:var(--bg);padding:3px 10px;border-radius:4px;border:1px solid var(--border)}
+
+#projects{background:var(--bg)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.5rem}
+.project-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.75rem;transition:transform 0.2s,border-color 0.2s;position:relative;overflow:hidden}
+.project-card:hover{transform:translateY(-4px);border-color:rgba(124,45,62,0.25)}
+.project-num{font-family:var(--serif);font-size:56px;font-style:italic;color:rgba(124,45,62,0.07);line-height:1;position:absolute;top:0.75rem;right:1.25rem;font-weight:600;pointer-events:none}
+.project-icon{width:46px;height:46px;border-radius:10px;background:var(--burg-light);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem}
+.project-icon svg{width:22px;height:22px;stroke:var(--burg);fill:none;stroke-width:1.5}
+.project-name{font-family:var(--serif);font-size:20px;color:var(--text);margin-bottom:0.6rem;line-height:1.2}
+.project-desc{font-size:14px;color:var(--text-muted);line-height:1.75;margin-bottom:1.25rem}
+.project-tags{display:flex;flex-wrap:wrap;gap:6px}
+.project-tag{font-family:var(--mono);font-size:11px;color:var(--text-dim);background:var(--bg2);padding:3px 10px;border-radius:4px;border:1px solid var(--border)}
+
+#education{background:var(--bg2)}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.edu-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:2rem;position:relative;overflow:hidden}
+.edu-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--burg),var(--gold))}
+.edu-major{font-family:var(--mono);font-size:11px;color:var(--gold);margin-bottom:8px;letter-spacing:0.08em;text-transform:uppercase}
+.edu-degree{font-family:var(--serif);font-size:22px;color:var(--text);margin-bottom:6px;line-height:1.2}
+.edu-school{font-size:14px;color:var(--text-muted);line-height:1.5}
+.edu-period{font-family:var(--mono);font-size:11px;color:var(--text-dim);margin-top:10px}
+
+#contact{background:var(--bg)}
+.contact-wrap{max-width:680px;margin:0 auto;text-align:center}
+.contact-wrap h3{font-family:var(--serif);font-size:clamp(30px,4vw,46px);color:var(--text);margin-bottom:1rem;line-height:1.1;letter-spacing:-0.02em}
+.contact-wrap h3 em{color:var(--burg);font-style:italic}
+.contact-wrap p{color:var(--text-muted);font-size:15px;margin-bottom:2.5rem;line-height:1.85}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.contact-link{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;color:var(--text-muted);text-decoration:none;border:1px solid var(--border2);padding:12px 22px;border-radius:8px;transition:all 0.2s;letter-spacing:0.04em}
+.contact-link:hover{color:var(--burg);border-color:rgba(124,45,62,0.4);background:var(--burg-light)}
+.contact-link svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;flex-shrink:0}
+
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem;text-align:center;font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:0.06em}
+
+.fade-in{opacity:0;transform:translateY(28px);transition:opacity 0.65s ease,transform 0.65s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:760px){
+  .hero-content,.about-grid,.edu-grid{grid-template-columns:1fr;gap:2.5rem}
+  .hero-panel{display:none}
+  nav .nav-links{display:none}
+  .hero-right{display:grid;grid-template-columns:1fr 1fr}
+  h1.hero-name{font-size:48px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Sirisha Reddy</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-panel"></div>
+  <div class="hero-content">
+    <div class="hero-left fade-in">
+      <div class="hero-tag">Open to full-time roles</div>
+      <h1 class="hero-name">Sirisha<br><span>Reddy.</span></h1>
+      <p class="hero-role">Software Engineer &nbsp;·&nbsp; Full-Stack &nbsp;·&nbsp; VR / EdTech</p>
+      <p class="hero-desc">I build things people actually <strong>learn from</strong> — scalable web apps, microservices backends, and VR simulations that turn cybersecurity training into something you experience.</p>
+      <div class="hero-btns">
+        <a href="#experience" class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          View my work
+        </a>
+        <a href="mailto:sirishanb27@gmail.com" class="btn-secondary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Get in touch
+        </a>
+      </div>
+    </div>
+    <div class="hero-right fade-in">
+      <div class="stat-card"><div class="stat-num">4+</div><div><div class="stat-title">Years of Experience</div><div class="stat-sub">Enterprise · Research · EdTech</div></div></div>
+      <div class="stat-card"><div class="stat-num">3</div><div><div class="stat-title">VR Modules Developed</div><div class="stat-sub">Unity · C# · Oculus Quest 2</div></div></div>
+      <div class="stat-card"><div class="stat-num">2</div><div><div class="stat-title">Research Publications</div><div class="stat-sub">Peer-reviewed · STEM & VR</div></div></div>
+      <div class="stat-card"><div class="stat-num">10+</div><div><div class="stat-title">Microservices Built</div><div class="stat-sub">Java · Spring Boot · Auth0</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <p class="section-label">// about me</p>
+        <h2 class="section-title">Engineer at the intersection of <em>tech & learning</em></h2>
+        <div class="divider"></div>
+        <p>I'm a software developer with hands-on experience across <strong>enterprise microservices</strong>, <strong>frontend engineering</strong>, and <strong>immersive educational technology</strong>. My work spans three distinct worlds — industry, academia, and EdTech.</p>
+        <p>At Torry Harris Integration Solutions, I shipped production-grade Java/Spring Boot backends for enterprise clients. At Southern University, I researched and built VR cybersecurity simulations while co-authoring two peer-reviewed papers. Right now I'm building interactive courseware interfaces that make learning more engaging.</p>
+        <div class="about-pull">"I'm at my best where design, engineering, and learning intersect."</div>
+        <p>Actively seeking a <strong>full-time Software Engineer or Full-Stack Developer role</strong> where I can bring both technical depth and cross-functional collaboration.</p>
+      </div>
+      <div class="fade-in">
+        <p class="side-label">// certifications</p>
+        <div class="info-card"><div class="info-icon">CS</div><div><div class="info-name">Cybersecurity Fundamentals</div><div class="info-sub">IBM Certification</div></div></div>
+        <div class="info-card"><div class="info-icon">DT</div><div><div class="info-name">Enterprise Design Thinking Practitioner</div><div class="info-sub">IBM Certification</div></div></div>
+        <div class="info-card"><div class="info-icon">ML</div><div><div class="info-name">Machine Learning for Data Science</div><div class="info-sub">IBM Certification</div></div></div>
+        <p class="side-label">// publications</p>
+        <div class="info-card"><div class="info-icon" style="font-size:9px;line-height:1.3;text-align:center">PUB<br>01</div><div><div class="info-name">Developing VR Content Using Reality Capture Technology</div><div class="info-sub">Peer-reviewed journal</div></div></div>
+        <div class="info-card"><div class="info-icon" style="font-size:9px;line-height:1.3;text-align:center">PUB<br>02</div><div><div class="info-name">Improving Visualization in STEM Using VR & Reality Capture</div><div class="info-sub">Peer-reviewed journal</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-label">// technical skills</p>
+      <h2 class="section-title">What I <em>build with</em></h2>
+    </div>
+    <div class="skills-grid fade-in">
+      <div class="skill-group">
+        <div class="skill-group-title">Frontend</div>
+        <div class="skill-tags">
+          <span class="skill-tag hot">React</span><span class="skill-tag hot">TypeScript</span><span class="skill-tag hot">JavaScript ES6+</span><span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">Tailwind CSS</span><span class="skill-tag">Bootstrap</span><span class="skill-tag">Context API</span><span class="skill-tag">WebGL</span><span class="skill-tag">AJAX / JSON</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Backend & APIs</div>
+        <div class="skill-tags">
+          <span class="skill-tag hot">Java</span><span class="skill-tag hot">Spring Boot</span><span class="skill-tag">Microservices</span><span class="skill-tag">RESTful APIs</span><span class="skill-tag">Auth0</span><span class="skill-tag">Swagger / OpenAPI</span><span class="skill-tag">JUnit</span><span class="skill-tag">Maven</span><span class="skill-tag">Postman</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">VR & Immersive Tech</div>
+        <div class="skill-tags">
+          <span class="skill-tag hot">Unity</span><span class="skill-tag hot">C#</span><span class="skill-tag">VR Development</span><span class="skill-tag">Oculus Quest 2</span><span class="skill-tag">Reality Capture</span><span class="skill-tag">EdTech</span><span class="skill-tag">Scene Optimization</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Tools & Process</div>
+        <div class="skill-tags">
+          <span class="skill-tag hot">Git / GitHub</span><span class="skill-tag">Agile / Scrum</span><span class="skill-tag">Figma</span><span class="skill-tag">Chrome DevTools</span><span class="skill-tag">CI/CD</span><span class="skill-tag">WCAG Accessibility</span><span class="skill-tag">Technical Docs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-label">// work history</p>
+      <h2 class="section-title">My <em>Experience</em></h2>
+    </div>
+    <div class="timeline fade-in">
+
+      <div class="timeline-item">
+        <div class="tl-dot active"></div>
+        <div class="tl-meta"><span class="tl-period">Aug 2025 — Present</span><span class="tl-badge b-now">Current</span></div>
+        <div class="tl-title">Courseware Studio Software Developer Intern</div>
+        <div class="tl-company">Southern University and A&M College · Baton Rouge, LA</div>
+        <ul class="tl-bullets">
+          <li>Built a library of <strong>15+ reusable UI components</strong> deployed across 4 active courseware modules, cutting per-module development time by ~30%</li>
+          <li>Integrated front-end with backend APIs enabling dynamic content rendering and improved interactivity across all supported browsers and devices</li>
+          <li>Enforced <strong>WCAG 2.1 accessibility standards</strong> (ARIA, keyboard navigation, color contrast) ensuring compliance across all courseware screens</li>
+          <li>Diagnosed and resolved <strong>20+ UI bugs</strong> using Chrome DevTools, improving page rendering speed and eliminating critical accessibility regressions</li>
+          <li>Delivered features consistently within Agile sprint windows; participated in planning, retrospectives, and peer code reviews</li>
+        </ul>
+        <div class="tl-techs"><span class="tl-tech">HTML5</span><span class="tl-tech">CSS3</span><span class="tl-tech">JavaScript</span><span class="tl-tech">WCAG</span><span class="tl-tech">Agile</span><span class="tl-tech">Git</span></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-dot"></div>
+        <div class="tl-meta"><span class="tl-period">Aug 2023 — May 2025</span><span class="tl-badge b-res">Research</span></div>
+        <div class="tl-title">Graduate Research Assistant</div>
+        <div class="tl-company">Southern University and A&M College · Baton Rouge, LA</div>
+        <ul class="tl-bullets">
+          <li>Designed and shipped <strong>3 immersive VR cybersecurity training modules</strong> in Unity and C# for graduate-level university coursework</li>
+          <li>Engineered C# event systems powering user interactions, branching animations, and scenario logic — achieving stable 90fps on Oculus Quest 2</li>
+          <li>Built gamified assessment engine with branching quizzes and task-based challenges, contributing to <strong>2 published research papers</strong></li>
+          <li>Collaborated with 3 faculty researchers to translate complex cybersecurity concepts into intuitive, engaging VR simulations</li>
+          <li>Conducted usability testing with 15+ graduate students, reducing task completion errors by ~35% across two testing cycles</li>
+        </ul>
+        <div class="tl-techs"><span class="tl-tech">Unity</span><span class="tl-tech">C#</span><span class="tl-tech">VR</span><span class="tl-tech">Oculus Quest 2</span><span class="tl-tech">Gamification</span></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-dot"></div>
+        <div class="tl-meta"><span class="tl-period">Aug 2021 — May 2023</span><span class="tl-badge b-ind">Industry</span></div>
+        <div class="tl-title">Software Engineer</div>
+        <div class="tl-company">Torry Harris Integration Solutions · Bangalore, India</div>
+        <ul class="tl-bullets">
+          <li>Developed and maintained <strong>10+ RESTful microservices</strong> in Java and Spring Boot, supporting 3 enterprise production accounts</li>
+          <li>Authored Swagger/OpenAPI docs for all endpoints, cutting integration onboarding time for frontend and QA teams by an estimated 25%</li>
+          <li>Implemented <strong>Auth0 authentication and RBAC</strong>, securing enterprise data flows and meeting client compliance requirements</li>
+          <li>Achieved <strong>85%+ unit test coverage</strong> with JUnit, catching regressions pre-deployment and reducing production incidents</li>
+          <li>Contributed to Agile 2-week sprints — standups, backlog grooming, code reviews — consistently meeting sprint delivery targets</li>
+        </ul>
+        <div class="tl-techs"><span class="tl-tech">Java</span><span class="tl-tech">Spring Boot</span><span class="tl-tech">React</span><span class="tl-tech">TypeScript</span><span class="tl-tech">Auth0</span><span class="tl-tech">Maven</span><span class="tl-tech">JUnit</span></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-dot"></div>
+        <div class="tl-meta"><span class="tl-period">Jul 2020 — Feb 2021</span><span class="tl-badge b-ind">Industry</span></div>
+        <div class="tl-title">Frontend Developer</div>
+        <div class="tl-company">IC Solutions · Bengaluru, India</div>
+        <ul class="tl-bullets">
+          <li>Delivered <strong>5+ responsive web applications end-to-end</strong> — from requirements through production — using HTML5, CSS3, JS, Tailwind, Bootstrap</li>
+          <li>Converted <strong>20+ Figma and Photoshop mockups</strong> into pixel-perfect, cross-browser interfaces with mobile-first layouts</li>
+          <li>Integrated front-end with Spring Boot REST APIs via AJAX and JSON, enabling real-time data updates and smooth client-server communication</li>
+          <li>Built reusable JavaScript component library adopted across 3 concurrent projects, reducing duplicated code by ~40%</li>
+          <li>Optimized via lazy loading, DOM refactoring, and asset compression — improving Google Lighthouse scores by 15–20 points</li>
+        </ul>
+        <div class="tl-techs"><span class="tl-tech">HTML5</span><span class="tl-tech">JavaScript</span><span class="tl-tech">Tailwind CSS</span><span class="tl-tech">Bootstrap</span><span class="tl-tech">Figma</span><span class="tl-tech">REST APIs</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-label">// featured projects</p>
+      <h2 class="section-title">Things I've <em>built</em></h2>
+    </div>
+    <div class="projects-grid fade-in">
+      <div class="project-card">
+        <div class="project-num">01</div>
+        <div class="project-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+        <div class="project-name">VR Cybersecurity Training Suite</div>
+        <div class="project-desc">3 immersive VR simulations in Unity/C# for graduate cybersecurity training. Branching scenarios, gamified quizzes, and real-world threat demonstrations — with research published in 2 peer-reviewed papers.</div>
+        <div class="project-tags"><span class="project-tag">Unity</span><span class="project-tag">C#</span><span class="project-tag">VR</span><span class="project-tag">EdTech</span><span class="project-tag">Research</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-num">02</div>
+        <div class="project-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div class="project-name">Interactive Courseware Platform</div>
+        <div class="project-desc">Accessible, WCAG-compliant digital learning interfaces for Southern University's courseware studio. 15+ reusable components, dynamic API integration, and full cross-browser responsive design.</div>
+        <div class="project-tags"><span class="project-tag">HTML5</span><span class="project-tag">CSS3</span><span class="project-tag">JavaScript</span><span class="project-tag">WCAG</span><span class="project-tag">REST APIs</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-num">03</div>
+        <div class="project-icon"><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
+        <div class="project-name">Enterprise Microservices Backend</div>
+        <div class="project-desc">10+ RESTful microservices in Java/Spring Boot for enterprise client integrations at Torry Harris. Auth0 RBAC, full Swagger/OpenAPI documentation, and 85%+ JUnit test coverage.</div>
+        <div class="project-tags"><span class="project-tag">Java</span><span class="project-tag">Spring Boot</span><span class="project-tag">Auth0</span><span class="project-tag">Microservices</span><span class="project-tag">JUnit</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-num">04</div>
+        <div class="project-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div class="project-name">Enterprise-grade AI — Getting Started</div>
+        <div class="project-desc">Hands-on AI and data science project exploring enterprise AI implementation patterns and machine learning workflows for large-scale data science applications.</div>
+        <div class="project-tags"><span class="project-tag">AI</span><span class="project-tag">Machine Learning</span><span class="project-tag">Enterprise</span><span class="project-tag">IBM</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-label">// education</p>
+      <h2 class="section-title">Academic <em>foundation</em></h2>
+    </div>
+    <div class="edu-grid fade-in">
+      <div class="edu-card">
+        <div class="edu-major">M.S. Computer Science</div>
+        <div class="edu-degree">Master's Degree</div>
+        <div class="edu-school">Southern University and A&M College</div>
+        <div class="edu-school">Baton Rouge, Louisiana</div>
+        <div class="edu-period">Jun 2023 — May 2025</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-major">B.S. Computer Science</div>
+        <div class="edu-degree">Bachelor's Degree</div>
+        <div class="edu-school">HKBK Degree College</div>
+        <div class="edu-school">Bengaluru, India</div>
+        <div class="edu-period">Jul 2017 — Aug 2021</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrap fade-in">
+      <p class="section-label" style="text-align:center">// get in touch</p>
+      <h3>Let's work <em>together</em></h3>
+      <p>I'm actively looking for full-time Software Engineer, Frontend, or Full-Stack Developer roles. If you're building something interesting, I'd love to hear about it.</p>
+      <div class="contact-links">
+        <a href="mailto:sirishanb27@gmail.com" class="contact-link">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          sirishanb27@gmail.com
+        </a>
+        <a href="https://linkedin.com/in/sirisha-reddy-118bb2320" class="contact-link" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="tel:+12254938830" class="contact-link">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (225) 493-8830
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Sirisha Reddy &nbsp;·&nbsp; Software Engineer &nbsp;·&nbsp; Baton Rouge, LA &nbsp;·&nbsp; 2025</p>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(
+    entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') }),
+    { threshold: 0.08 }
+  );
+  document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
